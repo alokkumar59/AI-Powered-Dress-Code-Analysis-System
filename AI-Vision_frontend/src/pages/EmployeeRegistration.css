@@ -1,0 +1,257 @@
+.registration-page {
+    height: 100%;
+    width: 100%;
+    background: radial-gradient(circle at top right, rgba(0, 212, 255, 0.25), transparent 25%),
+                radial-gradient(circle at bottom left, rgba(0, 153, 255, 0.2), transparent 20%),
+                #020b2d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    font-family: Inter, sans-serif;
+    padding: 40px 20px;
+  }
+  
+  .registration-page::before {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    top: -250px;
+    right: -250px;
+  }
+  
+  .registration-page::after {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    bottom: -200px;
+    left: -200px;
+  }
+  
+  .registration-container {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .registration-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+  }
+  
+  .registration-title {
+    color: white;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  
+  .registration-subtitle {
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+  
+  .registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .registration-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .registration-label {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .registration-input-wrapper {
+    position: relative;
+  }
+  
+  .registration-input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #60a5fa;
+  }
+  
+  .registration-input {
+    width: 100%;
+    height: 56px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    padding-left: 55px;
+    padding-right: 20px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+  }
+  
+  .registration-input::placeholder {
+    color: #64748b;
+  }
+  
+  .registration-input:focus {
+    border-color: #3b82f6;
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+  }
+  
+  .registration-button-group {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+  }
+  
+  .camera-button,
+  .submit-button {
+    height: 56px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s ease;
+  }
+  
+  .camera-button {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .camera-button:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  
+  .submit-button {
+    flex: 1;
+    background: linear-gradient(to right, #2563eb, #4f46e5);
+    color: white;
+    box-shadow: 0 10px 30px rgba(37,99,235,0.3);
+  }
+  
+  .submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(37,99,235,0.45);
+  }
+  
+  .face-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+  }
+  
+  .face-title {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  
+  .face-subtitle {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+  
+  .camera-preview {
+    width: 100%;
+    height: 420px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.04);
+    border: 2px dashed rgba(96,165,250,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .camera-preview video,
+  .camera-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .face-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .face-status {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.2);
+    color: #6ee7b7;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  @media (max-width: 992px) {
+    .registration-container {
+      grid-template-columns: 1fr;
+    }
+  
+    .camera-preview {
+      height: 320px;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .registration-card,
+    .face-card {
+      padding: 24px;
+    }
+  
+    .registration-title {
+      font-size: 32px;
+    }
+  
+    .registration-button-group {
+      flex-direction: column;
+    }
+  }

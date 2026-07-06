@@ -1,0 +1,251 @@
+/* ===== RESET & BASE ===== */
+.login-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #030a1c; /* Exact deep navy from image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== WIREFRAME RINGS (The patterns in the background) ===== */
+.wireframe-rings {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 204, 255, 0.15);
+  z-index: 1;
+}
+
+.rings-1 {
+  width: 600px;
+  height: 600px;
+  top: -100px;
+  right: -100px;
+  background: repeating-radial-gradient(circle, transparent, transparent 20px, rgba(0, 204, 255, 0.05) 21px);
+}
+
+.rings-2 {
+  width: 500px;
+  height: 500px;
+  bottom: -150px;
+  left: -100px;
+  background: repeating-radial-gradient(circle, transparent, transparent 25px, rgba(0, 204, 255, 0.05) 26px);
+}
+
+/* ===== GLOWING SPHERES ===== */
+.glow-ball {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 2;
+  animation: floatUI 10s infinite ease-in-out alternate;
+}
+
+.ball-1 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle at 30% 30%, #00f2fe, #4facfe);
+  top: 15%;
+  right: 20%;
+  box-shadow: 0 0 100px rgba(0, 242, 254, 0.4);
+}
+
+.ball-2 {
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle at 30% 30%, #00c6ff, #0072ff);
+  bottom: 20%;
+  left: 15%;
+  animation-delay: -2s;
+}
+
+.ball-3 {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 30% 30%, #3a7bd5, #00d2ff);
+  top: 40%;
+  left: 30%;
+  filter: blur(60px);
+  opacity: 0.6;
+}
+
+@keyframes floatUI {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -40px) scale(1.05); }
+}
+
+/* ===== THE EXACT GLASS CARD ===== */
+.login-glass-card {
+  position: relative;
+  z-index: 10;
+  width: 450px;
+  padding: 50px 45px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 35px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.avatar-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.avatar-circle {
+  width: 90px;
+  height: 90px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.login-header-text {
+  color: white;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  margin: 15px 0 35px 0;
+}
+
+/* ===== FORM FIELDS ===== */
+.login-form-main {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  text-align: left;
+}
+
+.input-box label {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-box input,
+.pass-row input {
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px; /* Exact pill shape from image */
+  color: white;
+  outline: none;
+  font-size: 15px;
+  transition: border 0.3s;
+}
+
+.input-box input:focus, .pass-row input:focus {
+  border-color: #4facfe;
+}
+
+.pass-row { position: relative; }
+
+.eye-btn-main {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+/* ===== OPTIONS ===== */
+.utility-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.forgot-pass {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+/* ===== SIGN IN BUTTON ===== */
+.blue-pill-btn {
+  width: 100%;
+  padding: 15px;
+  background: #2563eb; /* Strong solid blue from image */
+  color: white;
+  border: none;
+  border-radius: 50px; /* Pill shape */
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.blue-pill-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+.login-error-box {
+  width: 100%;
+  margin-bottom: 18px;
+
+  padding: 12px 14px;
+
+  border-radius: 14px;
+
+  background: rgba(255, 0, 0, 0.12);
+
+  border: 1px solid rgba(255, 0, 0, 0.25);
+
+  color: #ffb3b3;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  backdrop-filter: blur(10px);
+
+  animation: shakeError 0.25s ease;
+}
+
+@keyframes shakeError {
+  0% {
+    transform: translateX(-3px);
+  }
+
+  25% {
+    transform: translateX(3px);
+  }
+
+  50% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}

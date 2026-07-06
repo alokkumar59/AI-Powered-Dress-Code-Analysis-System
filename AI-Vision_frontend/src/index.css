@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,
+body ,#root{
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+  height: 100%;
+  margin-top: 0;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #0b1220;
+  --bg-secondary: #111827;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-soft: #cbd5e1;
+  --blue: #38bdf8;
+  --blue-dark: #2563eb;
+  --green: #22c55e;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 16px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0f172a, #0b1220 50%, #111827);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app {
+  /* min-height: 100vh; */
+  width: 100%;
+  padding: 28px;
+}
+
+.app.camera-view {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.app.camera-view .dashboard{
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app.analysis-view {
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+
+}
+
+@media (max-width: 900px) {
+  .app {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .app {
+    padding: 10px;
+  }
+}

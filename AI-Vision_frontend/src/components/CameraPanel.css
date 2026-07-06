@@ -1,0 +1,337 @@
+/* ===== FULL HEIGHT LAYOUT ===== */
+.left-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.glass-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ===== HEADER ===== */
+.section-header {
+  flex-shrink: 0;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-header h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* ===== CAMERA FRAME ===== */
+.camera-frame {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* ===== VIDEO ===== */
+.video-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== FACE OVERLAY ===== */
+.face-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* =========================================
+   🔥 HIGH-VISIBILITY GUIDANCE WARNINGS
+========================================= */
+.live-warning {
+  position: absolute;
+  top: 15%; /* Eye level */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 1.15rem; /* Large text */
+  font-weight: 700;
+  text-align: center;
+  z-index: 30;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  animation: warningPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes warningPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* Red for multiple faces */
+.multi-face {
+  background: rgba(220, 38, 38, 0.9);
+  color: #ffffff;
+  border: 2px solid #f87171;
+}
+
+/* Bright Blue for positioning tips */
+.position-tip {
+  background: rgba(37, 99, 235, 0.9);
+  color: #ffffff;
+  border: 2px solid #60a5fa;
+}
+
+/* Green for Perfect position */
+.perfect-tip {
+  background: rgba(34, 197, 94, 0.9);
+  color: #ffffff;
+  border: 2px solid #4ade80;
+}
+
+/* =========================================
+   🔥 DISCLAIMER TOAST
+========================================= */
+.disclaimer-toast {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  color: #e2e8f0;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  text-align: center;
+  width: 85%;
+  max-width: 500px;
+  z-index: 20;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  animation: fadeInOut 5s ease-in-out forwards;
+}
+
+.info-icon {
+  font-size: 1.2rem;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  90% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+
+/* =========================================
+   🔥 POST-CAPTURE ANALYSIS ERROR
+========================================= */
+.analysis-error-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f87171;
+  padding: 20px;
+  z-index: 25;
+}
+
+.analysis-error-overlay .error-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+.analysis-error-overlay p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  max-width: 80%;
+  line-height: 1.5;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4rem;
+  font-weight: bold;
+  color: white;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px 35px;
+  border-radius: 60px;
+  z-index: 8;
+  box-shadow: 0 0 20px rgba(0, 255, 195, 0.3);
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ===== ERROR ===== */
+.camera-error-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  z-index: 9;
+}
+
+/* ===== CAPTURE MODE (AI LOCK EFFECT) ===== */
+.camera-frame.captured-mode .video-feed.captured {
+  transform: scale(0.97);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capture-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== SCANNER LINE ===== */
+.scanner-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, #00ffc3, transparent);
+  box-shadow: 0 0 12px rgba(0, 255, 195, 0.8);
+  animation: scan 1.2s ease-out;
+  z-index: 7;
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* ===== FLOATING CONTROLS ===== */
+.camera-controls {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+  z-index: 30;
+}
+
+/* ===== BUTTON BASE ===== */
+.btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.upload-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+.capture-btn {
+  background: #22c55e;
+  color: white;
+}
+.retake-btn {
+  background: #f59e0b;
+  color: white;
+}
+.analyze-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.full-width-error {
+  flex: 1 1 100%;
+  background: #ef4444;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: scale(1.02);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .live-warning {
+    font-size: 0.95rem;
+    padding: 10px 20px;
+    width: 90%;
+    white-space: normal;
+  }
+  .btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
